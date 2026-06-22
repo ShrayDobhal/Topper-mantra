@@ -1,0 +1,87 @@
+/* ============================================================
+   Topper Mantra — global styles
+   Inline styles handle the bulk of the visual design (see JSX).
+   This file holds only what inline styles cannot: resets,
+   @keyframes, font wiring, and responsive grid breakpoints.
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #100d0c;
+  color: #f5f3f1;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #ff5722;
+  color: #fff;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes tmFloatA { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+@keyframes tmFloatB { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(14px); } }
+@keyframes tmFloatC { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(10px, -12px); } }
+@keyframes tmPulse  { 0%, 100% { opacity: .25; } 50% { opacity: .9; } }
+@keyframes tmDash   { to { stroke-dashoffset: -200; } }
+@keyframes tmMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes tmSpin   { to { transform: rotate(360deg); } }
+@keyframes tmGlow   { 0%, 100% { opacity: .5; transform: scale(1); } 50% { opacity: .85; transform: scale(1.08); } }
+
+/* ============================================================
+   Responsive layout grids
+   (component visuals stay inline; only the grid templates and
+   show/hide behaviour live here so breakpoints are declarative)
+   ============================================================ */
+
+.tm-hero        { grid-template-columns: 1.05fr .95fr; }
+.tm-stats       { grid-template-columns: repeat(5, 1fr); }
+.tm-why-grid    { grid-template-columns: repeat(3, 1fr); }
+.tm-journey     { grid-template-columns: repeat(6, 1fr); }
+.tm-mentors     { grid-template-columns: repeat(4, 1fr); }
+.tm-community   { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 200px 200px; }
+.tm-hack-grid   { grid-template-columns: 1.1fr .9fr; }
+.tm-programs    { grid-template-columns: 1.4fr 1fr; }
+.tm-footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+
+.tm-burger      { display: none; }
+
+@media (max-width: 980px) {
+  .tm-hero      { grid-template-columns: 1fr; }
+  .tm-eco       { display: none !important; }
+  .tm-desk-menu { display: none !important; }
+  .tm-burger    { display: grid !important; }
+  .tm-stats     { grid-template-columns: repeat(2, 1fr); }
+  .tm-journey   { grid-template-columns: repeat(3, 1fr); row-gap: 36px; }
+  .tm-mentors   { grid-template-columns: repeat(2, 1fr); }
+  .tm-programs  { grid-template-columns: 1fr; }
+  .tm-footer-grid { grid-template-columns: 1fr 1fr; }
+  .tm-journey-line { display: none; }
+}
+
+@media (max-width: 760px) {
+  .tm-why-grid  { grid-template-columns: 1fr; }
+  .tm-hack-grid { grid-template-columns: 1fr; }
+  .tm-community { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .tm-community-big { grid-column: auto !important; grid-row: auto !important; min-height: 180px; }
+}
+
+@media (max-width: 540px) {
+  .tm-journey   { grid-template-columns: repeat(2, 1fr); }
+  .tm-footer-grid { grid-template-columns: 1fr; }
+  .tm-section   { padding-left: 22px !important; padding-right: 22px !important; }
+  .tm-nav       { padding-left: 22px !important; padding-right: 22px !important; }
+}
